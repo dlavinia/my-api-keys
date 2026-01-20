@@ -193,8 +193,8 @@ export default function Dashboard() {
         <div className="mx-auto max-w-7xl px-6 py-8">
         {/* Header */}
         <div className="mb-8">
-          <p className="text-sm text-zinc-500 dark:text-zinc-400 mb-2">Pages / Overview</p>
-          <h1 className="text-5xl font-bold text-zinc-900 dark:text-zinc-50">Overview</h1>
+          <p className="text-sm text-emerald-600 dark:text-emerald-400 mb-2 font-medium">Pages / Overview</p>
+          <h1 className="text-5xl font-bold bg-gradient-to-r from-emerald-600 via-teal-600 to-blue-600 dark:from-emerald-400 dark:via-teal-400 dark:to-blue-400 bg-clip-text text-transparent">Overview</h1>
         </div>
 
         {/* Error Message */}
@@ -314,13 +314,13 @@ export default function Dashboard() {
                     <button
                       type="button"
                       onClick={cancelForm}
-                      className="rounded-lg border border-zinc-300 bg-white px-5 py-2.5 text-sm font-medium text-zinc-700 hover:bg-zinc-50 transition-colors dark:bg-zinc-800 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-700"
+                      className="rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-5 py-2.5 text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-700 transition-all"
                     >
                       Cancel
                     </button>
                     <button
                       type="submit"
-                      className="rounded-lg bg-zinc-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-zinc-700 transition-colors dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+                      className="rounded-lg bg-gradient-to-r from-emerald-600 to-teal-600 px-6 py-2.5 text-sm font-medium text-white hover:from-emerald-700 hover:to-teal-700 transition-all shadow-lg hover:shadow-emerald-500/30 hover:scale-105"
                     >
                       {editingKey ? 'Update Key' : 'Create Key'}
                     </button>
@@ -334,14 +334,14 @@ export default function Dashboard() {
         {/* API Keys Section */}
         <div>
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">API Keys</h2>
+            <h2 className="text-2xl font-bold bg-gradient-to-r from-emerald-600 to-blue-600 dark:from-emerald-400 dark:to-blue-400 bg-clip-text text-transparent">API Keys</h2>
             <button
               onClick={() => {
                 setShowForm(true);
                 setEditingKey(null);
                 setFormData({ name: '', description: '', type: 'prod' });
               }}
-              className="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-700 transition-colors dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+              className="rounded-lg bg-gradient-to-r from-emerald-600 to-teal-600 px-5 py-2.5 text-sm font-medium text-white hover:from-emerald-700 hover:to-teal-700 transition-all shadow-lg hover:shadow-emerald-500/30 hover:scale-105"
             >
               + Add Key
             </button>
@@ -358,20 +358,20 @@ export default function Dashboard() {
               </p>
             </div>
           ) : (
-            <div className="overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50">
+            <div className="overflow-hidden rounded-xl border border-emerald-100 dark:border-emerald-900/30 bg-white dark:bg-zinc-900/50 shadow-lg">
               <table className="w-full">
-                <thead className="bg-zinc-50 dark:bg-zinc-900">
+                <thead className="bg-gradient-to-r from-emerald-50/80 via-teal-50/50 to-blue-50/30 dark:from-emerald-950/40 dark:via-teal-950/30 dark:to-blue-950/20 border-b border-emerald-100 dark:border-emerald-900/30">
                   <tr>
-                    <th className="px-6 py-3 text-left text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Name</th>
-                    <th className="px-6 py-3 text-left text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Type</th>
-                    <th className="px-6 py-3 text-left text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Usage</th>
-                    <th className="px-6 py-3 text-left text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Key</th>
-                    <th className="px-6 py-3 text-left text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Options</th>
+                    <th className="px-6 py-4 text-left text-xs font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider">Name</th>
+                    <th className="px-6 py-4 text-left text-xs font-bold text-teal-700 dark:text-teal-400 uppercase tracking-wider">Type</th>
+                    <th className="px-6 py-4 text-left text-xs font-bold text-blue-700 dark:text-blue-400 uppercase tracking-wider">Usage</th>
+                    <th className="px-6 py-4 text-left text-xs font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider">Key</th>
+                    <th className="px-6 py-4 text-left text-xs font-bold text-teal-700 dark:text-teal-400 uppercase tracking-wider">Options</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tbody className="divide-y divide-emerald-50 dark:divide-emerald-950/20">
                   {apiKeys.map((key) => (
-                    <tr key={key.id} className="hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors">
+                    <tr key={key.id} className="hover:bg-gradient-to-r hover:from-emerald-50/30 hover:to-blue-50/20 dark:hover:from-emerald-950/10 dark:hover:to-blue-950/10 transition-all">
                       <td className="px-6 py-4">
                         <div className="text-sm font-medium text-zinc-900 dark:text-zinc-100">{key.name}</div>
                         {key.description && (
@@ -379,7 +379,13 @@ export default function Dashboard() {
                         )}
                       </td>
                       <td className="px-6 py-4">
-                        <span className="inline-flex items-center rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
+                        <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ${
+                          key.type === 'dev' 
+                            ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 ring-1 ring-emerald-300 dark:ring-emerald-700' 
+                            : key.type === 'test'
+                            ? 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300 ring-1 ring-blue-300 dark:ring-blue-700'
+                            : 'bg-teal-100 text-teal-700 dark:bg-teal-900/40 dark:text-teal-300 ring-1 ring-teal-300 dark:ring-teal-700'
+                        }`}>
                           {key.type || 'prod'}
                         </span>
                       </td>
@@ -387,15 +393,15 @@ export default function Dashboard() {
                         {key.usage || 0}
                       </td>
                       <td className="px-6 py-4">
-                        <code className="text-sm font-mono text-zinc-600 dark:text-zinc-400">
+                        <code className="text-sm font-mono px-3 py-1.5 rounded-md bg-emerald-50/50 dark:bg-emerald-950/20 text-emerald-700 dark:text-emerald-300 border border-emerald-200/50 dark:border-emerald-800/30">
                           {visibleKeys.has(key.id) ? key.key : maskKey(key.key)}
                         </code>
                       </td>
                       <td className="px-6 py-4">
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-1.5">
                           <button
                             onClick={() => toggleKeyVisibility(key.id)}
-                            className="text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300 transition-colors"
+                            className="p-2 rounded-lg text-emerald-600 dark:text-emerald-400 hover:bg-emerald-100 dark:hover:bg-emerald-900/30 transition-all hover:scale-110"
                             title={visibleKeys.has(key.id) ? 'Hide key' : 'Show key'}
                           >
                             {visibleKeys.has(key.id) ? (
@@ -411,11 +417,11 @@ export default function Dashboard() {
                           </button>
                           <button
                             onClick={() => copyToClipboard(key.key, key.id)}
-                            className="text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300 transition-colors"
+                            className="p-2 rounded-lg text-teal-600 dark:text-teal-400 hover:bg-teal-100 dark:hover:bg-teal-900/30 transition-all hover:scale-110"
                             title="Copy key"
                           >
                             {copiedId === key.id ? (
-                              <svg className="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <svg className="w-5 h-5 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                               </svg>
                             ) : (
@@ -426,7 +432,7 @@ export default function Dashboard() {
                           </button>
                           <button
                             onClick={() => startEdit(key)}
-                            className="text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300 transition-colors"
+                            className="p-2 rounded-lg text-blue-600 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-900/30 transition-all hover:scale-110"
                             title="Edit key"
                           >
                             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -435,7 +441,7 @@ export default function Dashboard() {
                           </button>
                           <button
                             onClick={() => handleDelete(key.id)}
-                            className="text-zinc-400 hover:text-red-600 dark:hover:text-red-400 transition-colors"
+                            className="p-2 rounded-lg text-red-500 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900/30 transition-all hover:scale-110"
                             title="Delete key"
                           >
                             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

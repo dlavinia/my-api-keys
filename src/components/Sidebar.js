@@ -88,30 +88,30 @@ export default function Sidebar() {
 
   return (
     <aside
-      className={`fixed top-0 left-0 z-40 h-screen bg-zinc-50 dark:bg-zinc-900 border-r border-zinc-200 dark:border-zinc-800 flex flex-col transition-all duration-300 ease-in-out ${
+      className={`fixed top-0 left-0 z-40 h-screen bg-gradient-to-b from-emerald-50/60 via-teal-50/30 to-blue-50/10 dark:from-zinc-900 dark:via-emerald-950/5 dark:to-blue-950/5 border-r border-emerald-100 dark:border-emerald-900/20 flex flex-col transition-all duration-300 ease-in-out ${
         isCollapsed ? 'w-16' : 'w-64'
       }`}
     >
       <div className="h-full flex flex-col">
         {/* Logo & Toggle */}
         <div className="p-4 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center flex-shrink-0">
+          <Link href="/" className="flex items-center gap-3 min-w-0 group">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 via-teal-600 to-blue-600 flex items-center justify-center flex-shrink-0 shadow-md group-hover:shadow-emerald-500/30 transition-all group-hover:scale-105">
               <span className="text-white font-bold text-xl">A</span>
             </div>
             {!isCollapsed && (
-              <span className="text-xl font-bold text-zinc-900 dark:text-zinc-50 truncate">
+              <span className="text-xl font-bold bg-gradient-to-r from-emerald-600 to-blue-600 dark:from-emerald-400 dark:to-blue-400 bg-clip-text text-transparent truncate">
                 api keys
               </span>
             )}
           </Link>
           <button
             onClick={toggle}
-            className="p-2 rounded-lg hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors flex-shrink-0"
+            className="p-2 rounded-lg hover:bg-emerald-100 dark:hover:bg-emerald-900/20 transition-all flex-shrink-0"
             aria-label="Toggle sidebar"
           >
             <svg
-              className="w-5 h-5 text-zinc-600 dark:text-zinc-400"
+              className="w-5 h-5 text-emerald-600 dark:text-emerald-400"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -129,11 +129,11 @@ export default function Sidebar() {
         {/* User Profile Section */}
         {!isCollapsed && (
           <div className="px-4 pb-4">
-            <div className="flex items-center gap-3 px-3 py-2 rounded-lg bg-zinc-100 dark:bg-zinc-800">
-              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white font-semibold text-sm flex-shrink-0">
+            <div className="flex items-center gap-3 px-3 py-2 rounded-lg bg-emerald-100/60 dark:bg-emerald-900/20 border border-emerald-200/50 dark:border-emerald-800/30">
+              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-emerald-600 to-teal-600 flex items-center justify-center text-white font-semibold text-sm flex-shrink-0 shadow-sm">
                 P
               </div>
-              <span className="text-sm font-medium text-zinc-900 dark:text-zinc-100 truncate">
+              <span className="text-sm font-semibold text-emerald-800 dark:text-emerald-300 truncate">
                 Personal
               </span>
             </div>
@@ -149,8 +149,8 @@ export default function Sidebar() {
             const linkContent = (
               <>
                 <span
-                  className={`flex-shrink-0 ${
-                    isActive ? 'text-blue-600 dark:text-blue-400' : 'text-zinc-500 dark:text-zinc-400'
+                  className={`flex-shrink-0 transition-all ${
+                    isActive ? 'text-white' : 'text-emerald-600 dark:text-emerald-400'
                   }`}
                   title={isCollapsed ? item.name : undefined}
                 >
@@ -169,12 +169,12 @@ export default function Sidebar() {
               </>
             );
 
-            const className = `flex items-center gap-3 rounded-lg text-sm font-medium transition-colors ${
-              isCollapsed ? 'justify-center p-3' : 'px-3 py-2.5'
+            const className = `flex items-center gap-3 rounded-lg text-sm font-medium transition-all ${
+              isCollapsed ? 'justify-center p-2.5' : 'px-3 py-2.5'
             } ${
               isActive
-                ? 'bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300'
-                : 'text-zinc-600 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800'
+                ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-md'
+                : 'text-zinc-600 hover:bg-emerald-50/50 dark:text-zinc-300 dark:hover:bg-emerald-950/10 hover:text-emerald-700 dark:hover:text-emerald-300'
             }`;
 
             return isExternal ? (
@@ -200,24 +200,24 @@ export default function Sidebar() {
         </nav>
 
         {/* Footer - User */}
-        <div className="p-3 border-t border-zinc-200 dark:border-zinc-800">
+        <div className="p-3 border-t border-emerald-100 dark:border-emerald-900/20">
           <button
-            className={`flex items-center gap-3 w-full rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors group ${
-              isCollapsed ? 'justify-center p-2' : 'px-3 py-2'
+            className={`flex items-center gap-3 w-full rounded-lg hover:bg-emerald-50/50 dark:hover:bg-emerald-950/10 transition-all group ${
+              isCollapsed ? 'justify-center p-2' : 'px-3 py-2.5'
             }`}
             title={isCollapsed ? 'Débora Lavinia' : undefined}
           >
-            <div className="w-9 h-9 rounded-full overflow-hidden bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-white font-semibold text-sm flex-shrink-0">
+            <div className="w-9 h-9 rounded-full overflow-hidden bg-gradient-to-br from-emerald-600 via-teal-600 to-blue-600 flex items-center justify-center text-white font-semibold text-sm flex-shrink-0 shadow-md group-hover:shadow-emerald-500/30 group-hover:scale-105 transition-all">
               D
             </div>
             {!isCollapsed && (
               <>
                 <div className="flex-1 min-w-0 text-left">
-                  <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100 truncate">
+                  <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 truncate group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
                     Débora Lavinia
                   </p>
                 </div>
-                <svg className="w-4 h-4 text-zinc-400 opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-4 h-4 text-emerald-500 dark:text-emerald-400 opacity-0 group-hover:opacity-100 transition-all flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                 </svg>
               </>
